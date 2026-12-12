@@ -15,7 +15,7 @@ export RUSTFLAGS="-C target-cpu=native -C opt-level=3 -C strip=symbols -C panic=
 
 cargo install --locked cargo-binstall
 cargo install ast-grep ripgrep fd-find eza lsd
-cargo binstall -y bat tokei git-delta just raff-cli difftastic git-branchless zoxide procs bfs fselect tealdeer srgn nomino shellharden grex mergiraf jaq jql hck huniq lemmeknow hyperfine rargs eva fend rip2 sccache
+cargo binstall -y bat tokei git-delta just raff-cli difftastic git-branchless zoxide procs fselect tealdeer srgn nomino shellharden grex mergiraf jaq jql hck huniq lemmeknow hyperfine rargs eva fend rip2 sccache wild-linker
 ```
 
 ### Windows (PowerShell)
@@ -25,7 +25,7 @@ $env:RUSTFLAGS="-C target-cpu=native -C opt-level=3 -C strip=symbols -C panic=ab
 
 cargo install --locked --force cargo-binstall
 cargo install ast-grep ripgrep fd-find eza lsd
-cargo binstall -y bat tokei git-delta just raff-cli difftastic git-branchless zoxide procs bfs fselect tealdeer srgn nomino shellharden grex mergiraf jaq jql hck huniq lemmeknow hyperfine rargs eva fend rip2 sccache
+cargo binstall -y bat tokei git-delta just raff-cli difftastic git-branchless zoxide procs fselect tealdeer srgn nomino shellharden grex mergiraf jaq jql hck huniq lemmeknow hyperfine rargs eva fend rip2 sccache wild-linker
 ```
 
 ## Recommended Git Config
