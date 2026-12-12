@@ -1,3 +1,0 @@
-interface:
-  display_name: "Tests Adversarial"
-  short_description: "Use when hardening error handling, validating boundary behavior, or hunting silent failures."

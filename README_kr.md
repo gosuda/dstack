@@ -12,11 +12,11 @@ DStack(이전 이름 Outline-Driven Development)은 LLM 코드 에이전트를 �
 [The Dalcom Skills](https://github.com/gosuda/The-Dalcom-Skills)가 이를 설치할 수 있는 스킬로
 구현합니다.
 
-- **스킬 330개, 플러그인 20개**: The Dalcom Skills 2.2.11 릴리스 기준이며, 한 트리에서 한 번만
+- **스킬 330개, 플러그인 20개**: The Dalcom Skills 2.2.12 릴리스 기준이며, 한 트리에서 한 번만
   작성합니다.
-- **에이전트 8종, 소스 하나**: Claude Code, Codex, Cursor, Grok, Kimi Code, Hermes Agent,
-  Antigravity, omp가 같은 플러그인 트리를 읽으므로 에이전트별 저장소를 따로 관리하지 않습니다.
-- **Devin 미러**: 이 저장소는 그 트리에서 생성한 모든 스킬을 `.devin/skills/`에 담고 있습니다.
+- **에이전트 9종, 소스 하나**: Claude Code, Codex, Cursor, Grok, Kimi Code, Hermes Agent,
+  Antigravity, omp, Devin이 같은 플러그인 트리를 읽으므로 에이전트별 저장소를 따로 관리하지 않습니다.
+- **네이티브 Devin 플러그인**: 각 플러그인 하위 디렉터리가 `.devin-plugin/plugin.json` 매니페스트를 담고 있습니다.
 - **프롬프트 크기 세 가지**: `MINIMAL_PROMPT.md`(177줄), `COMPACT_PROMPT.md`(247줄),
   `GENERIC_PROMPT.md`(442줄).
 
@@ -40,7 +40,7 @@ DStack(이전 이름 Outline-Driven Development)은 LLM 코드 에이전트를 �
 
 ## 설치
 
-사용하는 에이전트에서 `dstack` 마켓플레이스의 기본 플러그인 `dstack-core`를 설치합니다.
+사용하는 에이전트에 기본 플러그인 `dstack-core`를 설치합니다. 마켓플레이스 에이전트는 `dstack`를 쓰고, Devin은 플러그인 하위 디렉터리를 바로 설치합니다.
 
 ### Claude Code
 
@@ -77,16 +77,15 @@ omp plugin install dstack-core@dstack
 
 ### Devin
 
-Devin에는 마켓플레이스 단계가 없습니다. Devin은 `.devin/skills/<skill>/SKILL.md`에서 프로젝트 스킬을
-읽고, 이 저장소는 플러그인 트리를 평탄화해 생성한 미러로 모든 스킬을 그 경로에 담고 있습니다. 이
-저장소를 복제하면 됩니다.
+Devin에는 마켓플레이스 단계가 없습니다. The Dalcom Skills의 하위 디렉터리에서 네이티브 플러그인을
+바로 설치합니다.
 
 ```shell
-git clone https://github.com/gosuda/dstack
+devin plugins install gosuda/The-Dalcom-Skills#plugins/dstack-core --yes
 ```
 
-`.devin/skills/index.json`은 각 스킬이 속한 플러그인과 미러링한 릴리스를 기록합니다.
-[.devin/skills/README.md](.devin/skills/README.md)를 참고하십시오.
+원하는 모듈마다 `plugins/<plugin>` 경로를 바꿔 명령을 반복합니다. 기본적으로 이 설치는 개인 Devin
+플러그인 매니페스트에 기록되므로 클라우드 세션도 같은 플러그인을 불러옵니다.
 
 ### 그 밖의 에이전트
 
@@ -126,7 +125,7 @@ Grok, Kimi Code, Hermes Agent, Antigravity는 설치 명령이 각각 다릅니�
 - 스킬 이름을 모를 때 `dstack-guide`로 상황에 맞는 스킬을 찾습니다.
 - 작업하는 영역만 설치합니다. `dstack-core`가 기본이고 나머지 플러그인 19개는 선택입니다.
 - 플러그인 없이도 프롬프트 파일 하나로 에이전트에 방법론을 적용합니다.
-- `.devin/skills/`의 생성 미러로 Devin에서도 같은 스킬을 씁니다.
+- The Dalcom Skills의 네이티브 플러그인 매니페스트로 Devin에서도 같은 스킬을 씁니다.
 - 설계 근거와 추적 모델은 [PHILOSOPHY.md](PHILOSOPHY.md)에서 읽습니다.
 
 자주 추가하는 플러그인:
@@ -137,8 +136,8 @@ Grok, Kimi Code, Hermes Agent, Antigravity는 설치 명령이 각각 다릅니�
 | 계획 수립과 작업 분해 | `dstack-planning` |
 | 지식 관리와 컨텍스트 유지 | `dstack-knowledge` |
 
-플러그인은 모두 같은 방식으로 설치합니다. 예: `/plugin install dstack-planning@dstack`. 플러그인별
-스킬 수가 있는 전체 표는
+마켓플레이스 플러그인은 모두 같은 방식으로 설치합니다. 예: `/plugin install dstack-planning@dstack`.
+Devin은 위에 나온 `devin plugins install` 형식을 씁니다. 플러그인별 스킬 수가 있는 전체 표는
 [The Dalcom Skills의 플러그인 절](https://github.com/gosuda/The-Dalcom-Skills#plugins)에 있습니다.
 
 ## 사용법
@@ -154,6 +153,7 @@ Grok, Kimi Code, Hermes Agent, Antigravity는 설치 명령이 각각 다릅니�
 | Cursor | `/` 입력 후 이름으로 선택 | `/dstack-guide` |
 | Hermes Agent | `<plugin>:<slug>` | `dstack-core:dstack-guide` |
 | omp | `/skill:<slug>` | `/skill:dstack-guide` |
+| Devin | `/<plugin>:<slug>` | `/dstack-core:dstack-guide` |
 | Antigravity | `/` 입력 후 이름으로 선택 | `/dstack-guide` |
 
 ### 프롬프트 파일 적용
@@ -181,7 +181,7 @@ curl -fsSL https://raw.githubusercontent.com/gosuda/dstack/main/COMPACT_PROMPT.m
 | 진실의 원천 | LLM 직관 | 스펙 문서 | 행동 스펙 | 버전 관리된 아웃라인 (해시 고정) |
 | 반복 단위 | "다시 시도" | 스펙 -> 재프롬프트 | BDD 시나리오 | 아웃라인 노드 x 디프 |
 | 검증 | 육안 검사 | 스펙 준수 | 인수 테스트 | 다이어그램 우선 불변량 + AST |
-| 도구 | 일반 채팅 | GitHub Spec Kit | BMad CLI | 에이전트 8종이 쓰는 플러그인 트리 하나와 Devin 미러 |
+| 도구 | 일반 채팅 | GitHub Spec Kit | BMad CLI | 에이전트 9종이 쓰는 플러그인 트리 하나 |
 | 재사용 단위 | 대화 | 스펙 템플릿 | 스토리 | 스킬 / 에이전트 / 아웃라인 |
 | LLM 창의성 | 제한 없음 | 스펙으로 제한 | 스토리로 제한 | 아웃라인으로 제한하고 그 안에서는 보존 |
 | 적합한 일 | 일회성 스크립트 | 그린필드 기능 | 사용자 대면 흐름 | 오래 유지하는 방법론과 에이전트 작업 |
@@ -189,24 +189,9 @@ curl -fsSL https://raw.githubusercontent.com/gosuda/dstack/main/COMPACT_PROMPT.m
 ## 개발
 
 이 저장소에는 빌드 단계가 없습니다. 프롬프트 파일과 `PHILOSOPHY.md`, `INSTALL.md`는 여기서 작성합니다.
-`.devin/skills/` 아래는 모두 생성물입니다.
-
-> 이 저장소에서 `.devin/skills/`를 고치지 마십시오. 다음 동기화가 그 수정을 되돌립니다.
-
-스킬을 바꾸려면 [The Dalcom Skills](https://github.com/gosuda/The-Dalcom-Skills)의
-`plugins/<plugin>/skills/<slug>/`에서 고친 뒤 그 체크아웃에서 미러를 다시 생성합니다.
-
-```shell
-just sync-outline
-```
-
-스크립트는 기본으로 형제 체크아웃 `../dstack`에 쓰고, 플러그인 트리에서 사라진 파일을 지웁니다. 다른
-곳에 쓰거나, 쓰지 않고 차이만 확인하려면 다음을 실행합니다.
-
-```shell
-node scripts/sync-outline-skills.mjs --target <path>
-node scripts/sync-outline-skills.mjs --check
-```
+스킬은 여기에 미러링하지 않습니다. [The Dalcom Skills](https://github.com/gosuda/The-Dalcom-Skills)의
+`plugins/<plugin>/skills/<slug>/`에서 고치십시오. 그 플러그인 디렉터리는 Devin을 포함해 지원하는 모든
+에이전트에 설치됩니다.
 
 `v1.2.3` 형태의 태그를 푸시하면
 [.github/workflows/release.yml](.github/workflows/release.yml)의 릴리스 워크플로가 시작됩니다.

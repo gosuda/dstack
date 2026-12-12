@@ -1,3 +1,0 @@
-interface:
-  display_name: "Watch For Structured"
-  short_description: "Use when the user wants to classify a target state and page an on-call API when triggered."

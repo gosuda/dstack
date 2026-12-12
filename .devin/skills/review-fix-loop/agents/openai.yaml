@@ -1,3 +1,0 @@
-interface:
-  display_name: "Review Fix Loop"
-  short_description: "Use when review and repair must repeat iteratively or continuously until green across local diffs, open GitHub PRs or GitLab MRs (comments, CIs, conflicts), Main CI, or auto-followup PRs for merged PRs."
