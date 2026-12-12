@@ -1,3 +1,0 @@
-interface:
-  display_name: "Practice Bash"
-  short_description: "Use when writing, reviewing, or refactoring Bash or POSIX shell scripts, shell test suites, and shell helper libraries."

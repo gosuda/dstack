@@ -1,3 +1,0 @@
-interface:
-  display_name: "Practice Zig"
-  short_description: "Use when writing, reviewing, or refactoring Zig code against the current stable toolchain."

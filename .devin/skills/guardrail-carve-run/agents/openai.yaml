@@ -1,3 +1,0 @@
-interface:
-  display_name: "Guardrail Carve Run"
-  short_description: "Use when guardrail-adjacent material (stealth, scraping, privacy, IP, policy, security) or mixed reversible/irreversible, sensitive work, or the user says \"autobahn this\"."

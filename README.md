@@ -12,11 +12,10 @@ with the sweeter taste (dalcom). The methodology lives here as prompt files that
 and [The Dalcom Skills](https://github.com/gosuda/The-Dalcom-Skills) implements it as installable
 skills.
 
-- **330 skills, 20 plugins**: The Dalcom Skills release 2.2.11, authored once in one tree.
-- **Eight agents, one source**: Claude Code, Codex, Cursor, Grok, Kimi Code, Hermes Agent,
-  Antigravity, and omp read the same plugin tree, so no per-agent repository exists to track.
-- **Devin mirror**: this repository carries every skill under `.devin/skills/`, generated from that
-  tree.
+- **330 skills, 20 plugins**: The Dalcom Skills release 2.2.12, authored once in one tree.
+- **Nine agents, one source**: Claude Code, Codex, Cursor, Grok, Kimi Code, Hermes Agent,
+  Antigravity, omp, and Devin read the same plugin tree, so no per-agent repository exists to track.
+- **Native Devin plugins**: each plugin subdirectory carries a `.devin-plugin/plugin.json` manifest.
 - **Three prompt sizes**: `MINIMAL_PROMPT.md` (177 lines), `COMPACT_PROMPT.md` (247 lines), and
   `GENERIC_PROMPT.md` (442 lines).
 
@@ -40,7 +39,7 @@ skills.
 
 ## Install
 
-Install the base plugin `dstack-core` from the `dstack` marketplace in the agent you use.
+Install the base plugin `dstack-core` in the agent you use. Marketplace agents use `dstack`; Devin installs the plugin subdirectory directly.
 
 ### Claude Code
 
@@ -77,16 +76,15 @@ omp plugin install dstack-core@dstack
 
 ### Devin
 
-Devin has no marketplace step. It reads project skills from `.devin/skills/<skill>/SKILL.md`, and
-this repository carries every skill there as a flat, generated mirror of the plugin tree. Clone this
-repository to get them:
+Devin has no marketplace step. Install each native plugin straight from its subdirectory in The
+Dalcom Skills:
 
 ```shell
-git clone https://github.com/gosuda/dstack
+devin plugins install gosuda/The-Dalcom-Skills#plugins/dstack-core --yes
 ```
 
-`.devin/skills/index.json` records the plugin each skill came from and the release it mirrors. See
-[.devin/skills/README.md](.devin/skills/README.md).
+Repeat the command with another `plugins/<plugin>` path for each module you want. The install is
+recorded in your personal Devin plugin manifest by default, so cloud sessions load it too.
 
 ### Other agents
 
@@ -126,7 +124,7 @@ The prompts name command-line tools such as `ast-grep`, `ripgrep`, `fd`, and `ju
 - Route a situation to the right skill with `dstack-guide` when you do not know the skill name.
 - Install only the domains you work in. `dstack-core` is the base; the other 19 plugins are optional.
 - Give an agent the methodology without any plugin by loading one prompt file.
-- Use the same skills in Devin through the generated mirror in `.devin/skills/`.
+- Use the same skills in Devin through the native plugin manifests in The Dalcom Skills.
 - Read the design rationale and the traceability model in [PHILOSOPHY.md](PHILOSOPHY.md).
 
 Three common plugin additions:
@@ -137,7 +135,8 @@ Three common plugin additions:
 | Planning and task breakdown | `dstack-planning` |
 | Knowledge and context retention | `dstack-knowledge` |
 
-Every plugin installs the same way, for example `/plugin install dstack-planning@dstack`. The full
+Marketplace plugins install the same way, for example `/plugin install dstack-planning@dstack`; Devin
+uses the direct `devin plugins install` form shown above. The full
 domain-to-plugin table, with the skill count per plugin, is in the
 [plugins section of The Dalcom Skills](https://github.com/gosuda/The-Dalcom-Skills#plugins).
 
@@ -154,6 +153,7 @@ Skill names are exact; a near miss loads nothing.
 | Cursor | `/` then pick the skill by name | `/dstack-guide` |
 | Hermes Agent | `<plugin>:<slug>` | `dstack-core:dstack-guide` |
 | omp | `/skill:<slug>` | `/skill:dstack-guide` |
+| Devin | `/<plugin>:<slug>` | `/dstack-core:dstack-guide` |
 | Antigravity | `/` then pick the skill by name | `/dstack-guide` |
 
 ### Load a prompt file
@@ -181,7 +181,7 @@ curl -fsSL https://raw.githubusercontent.com/gosuda/dstack/main/COMPACT_PROMPT.m
 | Source of truth | LLM intuition | Spec doc | Behavioral specs | Versioned outline (hash-anchored) |
 | Iteration unit | "Try again" | Spec -> re-prompt | BDD scenarios | Outline node x diff |
 | Validation | Eyeball | Spec compliance | Acceptance tests | Diagram-first invariants + AST |
-| Tooling | Plain chat | GitHub Spec Kit | BMad CLI | One plugin tree for eight agents, plus a Devin mirror |
+| Tooling | Plain chat | GitHub Spec Kit | BMad CLI | One plugin tree for nine agents |
 | Reuse unit | Conversation | Spec template | Story | Skill / agent / outline |
 | LLM creativity | Unbounded | Bounded by spec | Bounded by story | Bounded by outline; preserved within envelope |
 | Best for | Throwaway scripts | Greenfield features | User-facing flows | Long-lived methodologies + agentic work |
@@ -189,25 +189,9 @@ curl -fsSL https://raw.githubusercontent.com/gosuda/dstack/main/COMPACT_PROMPT.m
 ## Development
 
 This repository has no build step. The prompt files, `PHILOSOPHY.md`, and `INSTALL.md` are authored
-here. Everything under `.devin/skills/` is generated.
-
-> Do not edit `.devin/skills/` here. The next sync reverts the edit.
-
-To change a skill, edit it under `plugins/<plugin>/skills/<slug>/` in
-[The Dalcom Skills](https://github.com/gosuda/The-Dalcom-Skills), then regenerate the mirror from
-that checkout:
-
-```shell
-just sync-outline
-```
-
-The script writes to the sibling checkout `../dstack` by default and deletes any file the plugin
-tree no longer carries. To write elsewhere, or to report drift without writing:
-
-```shell
-node scripts/sync-outline-skills.mjs --target <path>
-node scripts/sync-outline-skills.mjs --check
-```
+here. Skills are not mirrored here: edit them under `plugins/<plugin>/skills/<slug>/` in
+[The Dalcom Skills](https://github.com/gosuda/The-Dalcom-Skills), whose plugin directories install
+into every supported agent, including Devin.
 
 A pushed tag of the form `v1.2.3` starts the release workflow in
 [.github/workflows/release.yml](.github/workflows/release.yml).

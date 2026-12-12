@@ -1,3 +1,0 @@
-interface:
-  display_name: "Developer Pricing"
-  short_description: "Use when designing developer-tool usage-based pricing, free-tier limits, open-core commercial boundaries, spending-cap predictability, or upgrade triggers."
