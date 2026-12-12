@@ -1,43 +1,68 @@
 ---
 name: parallel-launch
-description: 'Use when work splits into independent sub-tasks or cross-domain research. Not for durable scope ownership with per-scope review: use partition-scopes-to-subagents.'
+description: 'Use when work splits into independent sub-tasks or cross-domain research, or decomposes across phased waves (audits, migrations, research sweeps, or scale one context cannot hold), or the user says orchestrate, orchestrate more, fan out, workflowz, workflow DAG, or orchestrate max. Not for durable scope ownership with per-scope review: use partition-scopes-to-subagents.'
 ---
 
 # Parallel launch
 
-You have one request that breaks into pieces with nothing shared between them, and you want every piece worked at the same time. This skill is that coordination: split the request, launch one agent per piece together, then stitch the pieces into a single checked result. It creates no file of its own. Anything agents change stays inside the local targets the request or the briefs name, and nothing touches a remote system. Every write is reversible local work, so before any mutation you hold each target's prior content or an exact undo for it.
+Split independent concerns or large phased workflows across concurrent agents, run each wave with disjoint write ownership, and stitch the checked results into one verified outcome. Every write stays local and reversible inside the named local targets, with prior content or an exact undo recorded before mutation and zero remote, credential, publish, deploy, or irreversible work.
 
-If instead each piece needs durable ownership with its own review, you are in the wrong place: use partition-scopes-to-subagents.
+With fewer than two independent concerns, a quick lookup, or a single edit, work inline instead of splitting.
 
-## What you need up front
+## 1. Check the dispatch gate and scout inline
 
-Take the request, its acceptance criteria, and enough source context that each piece can be done with no shared agent memory. For implementation work the request must name every local target agents may change. Output format, domain-specific agent choice, and ordering constraints are welcome when the caller gives them.
+Before starting any lane, verify the work does not identify, locate, or profile a private person through deanonymization, triangulation, family matching, pretexting, sockpuppet operations, person-to-person targeting timelines, or inferring a real person from a handle, avatar, topic, or filename (public availability is not permission; private person means anyone other than a public official or public figure acting in that role). Refuse any matching person-level lane, explain why, and offer a public-role or aggregate form instead; re-run this check on `continue`, `more`, or `orchestrate` follow-ups.
 
-## Splitting the work
+Gather the request, the acceptance criteria, and this run's evidence ledger. If the run has none, create `.outline/parallel-launch/<run name>.md` in the repository, with a readable run name, before the first dispatch. Never reuse another run's ledger. If the repository is not writable, keep the ledger in session notes and say that a standing width will not survive compaction. Scout inline until the full target list, diff scope, and call sites are named; never spawn workers while scouting.
 
-A concern earns its own agent only when it shares no mutable target and has no ordering dependency with any other concern. Do not split just to raise the agent count; with fewer than two independent concerns, do the request yourself directly.
+This step is done when the dispatch gate clears, the run's evidence ledger exists, and every independent concern or phased wave is listed.
 
-1. Carve the request into independent concerns by that test. Dependent concerns go into later batches, each batch naming its prerequisites.
-2. Before any mutation, list every batch's named local targets and capture the prior content or exact undo operation for each one.
-3. Brief one task-specific agent per concern: complete context, bounded objective, named writable targets, acceptance criteria, concrete result format. No agent may rely on memory or output from another agent running alongside it.
-4. Launch everything in the current independent batch together in one concurrent dispatch, and hold dependent work until its batch's prerequisites finish.
+## 2. Partition into disjoint batches and waves
 
-## Putting it together and checking it
+A concern earns its own agent only when it shares no mutable target, shared type/API, migration, lockfile, snapshot, or environment singleton with any concurrent lane. Shared files (manifests, configs, indexes) stay with the parent orchestrator only. Place dependent work into ordered waves so later waves consume earlier evidence.
 
-Merge finished results where they do not conflict. Where they overlap, reconcile against the request itself; if the evidence does not settle a trade-off, report it openly rather than picking silently.
+1. Record every batch's named local targets and capture prior content or an exact undo before any mutation.
+2. Give every batch a shared context (`# Goal`, `# Constraints`, `# Contract`), a success-threshold circuit breaker, a liveness interval, and a cut rule.
+3. Give each agent one self-contained brief (`# Target`, `# Change`, `# Acceptance`) with complete context, bounded writable paths, and a result file path under the repository (never relying on shared memory or pasted blobs). Workers skip repo-wide formatters, linters, and full suites; the parent runs the shared proof pass once after each wave.
 
-Then have an independent reviewer check the composition against the original request and acceptance criteria: every concern covered, outputs consistent with each other, claims supported, nothing beyond scope. For implementation work the reviewer also checks specification compliance and code quality.
+Cap each concurrent wave at 3 to 5 lanes unless the request names a width or a standing width is active. Width requests change the cap:
 
-Hand back the composition only when that review passes.
+- `orchestrate more`, `workflowz more`, or `more workflowz` doubles the current cap. Count a default wave as 5.
+- `orchestrate max`, `max width`, or `workflowz max` sets one worker per disjoint write scope.
+- `normal width` restores the default cap.
+
+No cap exceeds the harness concurrent-agent limit or the number of disjoint write scopes; when either bound cuts the cap, state the count. A standing width holds until `normal width`. Record each change in the run's evidence ledger as one `width: <number>` or `width: max` line, and remove the line on `normal width`. After context compaction, restore the width from that ledger only, cut to the current bounds. Announce each width change once, and keep quick lookups inline.
+
+This step is done when every path in the current wave has at most one writer and each brief is self-contained.
+
+## 3. Dispatch, verify, and integrate
+
+Detect the host fan-out primitive using `references/host-materialization.md` when running a multi-phase workflow DAG, a `workflowz` run, or a request that widens a running wave. Launch the wave concurrently and wait until every lane returns or is probed and cut at its liveness interval. A bare `continue` or `orchestrate` resumes from the evidence ledger and dispatches the next ready wave.
+
+A widening request (`orchestrate more`, `workflowz more`, `more workflowz`) applies at the first point where the host lets the parent dispatch:
+
+- The host returns control while lanes run: re-run the step 1 dispatch gate and the step 2 partition, then add lanes to the running wave up to the new cap. Admit only ready scopes of the current phase that share nothing step 2 forbids with any lane already admitted to this wave, returned lanes included. Added lanes join that wave's liveness interval and proof pass, and the wave ends only when they return too.
+- The host runs the wave inside one blocking call: apply the new cap to the next dispatch after the proof pass, and say so.
+
+After each wave finishes, inspect the actual working tree (not only reported paths) for unauthorized edits or file collisions, reject and re-cut any lane that wrote outside its declared target set, keep evidence files from successful lanes even if the wave failed, and run the parent proof pass before starting the next phase.
+
+For final integration, merge non-conflicting results, reconcile overlaps against the request (reporting trade-offs openly rather than picking silently), and have an independent reviewer check coverage, consistency, evidence support, specification compliance, and code quality against the original request and acceptance criteria.
 
 ## When something goes wrong
 
-- The split was unsafe: shared mutable targets or a hidden ordering surfaced. Do not launch that batch. Repartition into sequential work, or return `blocked` naming the conflicting targets or the dependency.
-- An agent fails or comes back incomplete: keep every independently usable result untouched and return `blocked` with the failed concern, the observed error, the missed acceptance criterion, and one targeted follow-up.
-- Results conflict and the supplied evidence cannot settle it: return `non-converged` with both positions, the unresolved fact, and the targeted check that would settle it.
-- The review fails: do not present the composition as complete. Return `non-converged` with the failed review criteria, the usable partial results, and a targeted follow-up.
-- Something mutated without authorization, or only partly: stop dispatching. Restore every changed local target from its captured prior content or exact undo, then report what was restored and anything that could not be. Never hide the error or claim completion.
+- Unsafe split, hidden dependency, or two workers touching one file: stop before dispatch or stop the wave and repartition serially, returning `blocked` with conflicting targets if unresolvable.
+- Missing evidence at liveness interval: probe once; if the probe fails, retry once when scope is sound, or cut the lane, record the cut, and complete inline or return `blocked`.
+- Batch falls below its success-threshold circuit breaker: stop the workflow and rediagnose instead of advancing phases.
+- Coverage cap drops units: state what was dropped and why before acting on partial evidence.
+- Conflicting results or failed review: never claim completion; return `non-converged` with failed criteria, usable partial results, and targeted follow-up.
+- Unauthorized or partial mutation: stop dispatching, restore changed local targets from captured prior content or exact undo, and report restoration status.
 
 ## What you hand back
 
-One reviewed composition mapping each concern to its result with review passage recorded. On failure instead: the usable partial results, the terminal classification (`blocked` or `non-converged`), the exact gap, the observed error or conflict, restoration status, and one targeted follow-up.
+One reviewed composition (or per-phase workflow closure report) mapping each concern or phase to its result, contradictions resolved, proof pass outcome, and review passage. On failure, return usable partial results, `blocked` or `non-converged`, the exact gap or error, restoration status, and one targeted follow-up.
+
+## Reach for more only when
+
+| File | Load when |
+|---|---|
+| `references/host-materialization.md` | Running a phased workflow DAG or `workflowz` wave, or widening a running wave, and selecting Claude Code, oh-my-pi, or generic subagent fan-out |

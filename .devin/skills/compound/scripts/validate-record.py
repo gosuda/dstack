@@ -595,9 +595,6 @@ def _validate(data, cfg, doc_path):
             problems.append("field 'status' has an unsupported value")
         if "evidence" in data and data["evidence"] not in cfg["rationale_evidence_enum"]:
             problems.append("field 'evidence' has an unsupported value")
-        if "retire_when" in data and (
-                not isinstance(data["retire_when"], str) or data["retire_when"] == ""):
-            problems.append("field 'retire_when' must be a non-empty string")
         if "last_updated" in data:
             e = _check_date(data["last_updated"], "last_updated")
             if e is not None:
@@ -825,7 +822,7 @@ def _valid_docs(cfg, pairs, a64, b64):
     docs = []
     rtypes = [
         "pattern", "caveat", "reference", "decision", "concept",
-        "fix", "lesson", "workaround", "incident", "constraint",
+        "fix", "lesson",
     ]
     confs = ["high", "medium", "low"]
     for i in range(len(rtypes)):
@@ -1015,6 +1012,15 @@ def _attack_docs(pairs, a64, b64):
              ("docs/solutions/old-b.md", b64, "legacy-compound-v0"),
          ])).replace("source: session context 2026-10-29\n",
                       "source: session context 2026-10-29\nseverity: high\n")),
+        ("removed legacy-keep-why-v0 migration origin is rejected",
+         _rationale_doc("lesson", "medium", _origin_block([
+             ("docs/solutions/old-a.md", a64, "legacy-compound-v0"),
+         ]).replace("migration_origin: legacy-compound-v0\n",
+                    "migration_origin: legacy-keep-why-v0\n"))),
+        ("removed retire_when field on rationale is rejected",
+         _rationale_doc("caveat", "high", "retire_when: after cutover\n")),
+        ("removed keep-the-why rationale type workaround is rejected",
+         _rationale_doc("workaround", "high", "")),
     ]
 
 
@@ -1132,7 +1138,7 @@ def _drop_slot(path, failed):
         failed.append("self-test slot cleanup failed: %s" % err)
 
 
-def run_self_test():
+def run_self_test() -> int:
     import tempfile
     skill_dir = Path(__file__).resolve().parent.parent
     schema_path = skill_dir / "references" / "schema.md"
@@ -1193,7 +1199,7 @@ def run_self_test():
     return EXIT_OK if not failed else EXIT_INVALID
 
 
-def main(argv):
+def main(argv: list[str]) -> int:
     if "--self-test" in argv:
         if len(argv) == 2:
             return run_self_test()

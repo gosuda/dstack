@@ -1,6 +1,7 @@
 ---
 name: let-fate-decide
 description: 'Use when the user says let fate decide, YOLO, dealer choice, surprise me, whatever, or delegates a vague choice in a casual or playful tone, or when you are about to pick arbitrarily between valid options. Not when instructions are precise, one approach is clearly correct, or the call governs safety, security sign-off, production release, or incident response.'
+disable-model-invocation: true
 allowed-tools: Bash Read
 ---
 
@@ -22,7 +23,7 @@ For the meaning of each house and card, see [the interpretation guide](reference
 
 ## Draw with real entropy over complete assets
 
-Resolve the script from this `SKILL.md` file's installed location, never from the shell working directory. Relative links and JSON `file` paths resolve from the directory containing this `SKILL.md`. Quote the absolute script path in the commands below.
+Resolve `scripts/draw.py` from this `SKILL.md` file's installed directory, never from the shell working directory. Relative links and JSON `file` paths resolve from the directory containing this `SKILL.md`. Quote the absolute path to `scripts/draw.py` in the commands below.
 
 Draw the default spread, 12 Houses of the Zodiac, where each house gets 1 Major Arcana card then 2 Minor Arcana cards, and each of the 36 cards carries an independent reversal flag:
 

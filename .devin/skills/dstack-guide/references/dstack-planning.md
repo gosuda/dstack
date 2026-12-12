@@ -1,0 +1,12 @@
+# DStack Planning
+
+DStack workflows for shaping intent into approved plans, specs, and task lists. Install it with `claude plugin install dstack-planning@dstack` in Claude Code or `codex plugin add dstack-planning@dstack` in Codex; Claude Code invokes its skills as `/dstack-planning:<slug>`. Read a skill's SKILL.md before you recommend it.
+
+## Routes
+
+- A vague or ambitious product idea: `/skill:frame` sizes it into a requirements-only plan, then core `/skill:askme` takes over. Creative or feature work with no approved design yet: `/skill:design-gate-brainstorming`.
+- Making a task or prompt deeper rather than bigger by adding domain-expert practices, rawer primary sources, concrete methods, and independent verification before rewriting it: `/skill:sharpen`.
+- A finished-system contract of allowed, forbidden, and impossible states: `/skill:define-goalstate`. Work with distinct modes and illegal transitions: `/skill:state-machine-workflow`.
+- Choosing between options: `/skill:gut-check` when you only need to know whether enough is known, `/skill:possible-worlds` when a dispute has two live readings, `/skill:bakeoff` to build competing solutions or artifact implementations (`fidelity: artifact`) to one brief, core `/skill:ideate-multiple-agents` for a divergent candidate pool, `/skill:council` for second opinions, `/skill:cross-critique` to let independent proposals critique each other, `/skill:prism` when failure modes differ by lens or one angle feels tunnel-visioned, `/skill:from-perspective` for one named seat, and `/skill:let-fate-decide` (user only) to break a tie when the user delegates the choice.
+- Pressure on a decision already made: `/skill:decision-rationale-gaps`; on a plan's long-term cost: `/skill:punishing-practices`; on overkill: `/skill:taste`.
+- Maps of the work: `/skill:minimap` for a compact current-work view from Git state, `/skill:graph-backbone` for the project graph, `/skill:automatic-freeform-graphs-design` for a looser exploratory graph, `/skill:compile-3d-workflow` to turn a direction interview into a compilable 3D workflow YAML. `/skill:influence-and-negotiation` (user only) handles agreement-seeking conversations.

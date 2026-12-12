@@ -1,10 +1,10 @@
 # Retro report: [<mode>] [<scope>]
 
-Scope: [session, period with start and end dates, milestone, cycle objective plus final artifact, or target path with fixed pass scope]
+Scope: [sessions, history corpus, task, period with start and end dates, milestone, or cycle objective plus final artifact]
 Sources consulted: [each source with what it supplied]
 Sources unavailable: [each gap with its reason, or "none"]
 
-Keep only the routed mode's section below. Delete the other four.
+Keep only the sections of the modes that ran. Delete the rest.
 
 ## Environment findings (environment mode only)
 
@@ -18,6 +18,53 @@ Severity-ranked friction candidates. Standing is confirmed, inferred, or unverif
   Removed by fix: [friction this elimination removes]
 
 When no friction is observed, this section carries exactly "No environment friction detected." with zero candidates.
+
+Skill verdicts (skill check only; delete otherwise):
+
+| Skill | Runs | Verdict | Evidence |
+|---|---|---|---|
+| [slug] | [count from invocations in the transcript] | [keep \| fix \| unclear] | [verbatim excerpt or line reference] |
+
+Instruction findings (delete when none):
+
+- [Correction the user repeated, quoted]
+  Places: [each session and turn]
+  Instruction file: [the file whose scope the correction belongs to]
+
+## Workflows verdict (workflows mode only)
+
+Corpus: [the authorized history, with any filter]
+
+Repeated processes:
+
+- [Process, one line]: [extracted | contradicted | replay-failed | insufficient]
+  Instances: [each supporting success]
+  Contradictions: [result of the contradiction search]
+  Replay: [fresh instance and result]
+  Workflow: [steps, inputs, outputs, decision points, stop conditions; extracted only]
+  Artifact: [trigger, inputs, steps, done criterion; extracted only]
+
+Preference signals:
+
+- [Signal, one line]: [Automation | Prompting | Tooling | Routing | Escalation] ([session and turn])
+
+Preference profile:
+
+- [Preference, one line]
+  Confidence: [high | low]
+  Signals: [the signals behind it]
+  Artifact: [trigger, inputs, steps, done criterion; high confidence only]
+  Gaps: [what the synthesis could not settle, or "none"]
+
+A branch that finds nothing carries exactly "No repeated workflow found." or "No preference found."
+
+## Skill-gap verdict (skill-gap mode only)
+
+Search strategy: [the phrasings tried and the matching set each produced]
+
+| Task | Verdict | Skill and trigger sentence, or brief | Rationale |
+|---|---|---|---|
+| [task] | [owned \| near-duplicate \| gap] | [slug with its quoted trigger sentence, or the missing-skill brief: task, search, trigger predicate] | [why] |
 
 ## Engineering verdict (engineering mode only)
 
@@ -84,26 +131,27 @@ Anti-patterns and gates:
 
 Decision: [keep | iterate | restart, with what carries forward; a restart carries the lessons and leaves the failed code behind]
 
-## Rationale verdict (rationale mode only)
+## Improvements (all modes)
 
-Target: [path]
+Applied:
 
-Pass scope: [whole system or named subsystem; areas outside the fixed pass are listed under Remaining scope, not as entries]
+- [File]: [the change, one line]
+  Finding: [the confirmed pattern behind it]
+  Check: [command and result, or "unchecked" with the reason]
+  Undo: [the before and after text of the changed region, or "delete the file" for a new file]
 
-Gap enumeration, one row per area where the code cannot explain why, organized by topic:
+Proposed, waiting for the user:
 
-- [Area or decision, one line]
-  Evidence: [confirmed | inferred | unknown]
-  Status: [active | superseded | open | needs-review]
-  Source: [commit hash, issue link, file reference, or maintainer statement; Verification: corroborated | uncorroborated | contradicted, with what contradicts and why, where a concrete artifact exists]
-  Rejected alternatives: [why each lost, or "nothing else was considered"]
-  Conflict: [both sides when sources disagree, flagged open; or "none"]
+- [Change, one line]: [why it waits: a deletion, a removed or weakened rule, an executable, a wider permission, or outside the local machine]
 
-Unknowns: [items beyond evidence, each with its specific needs-maintainer question; "nobody remembers" is recorded as unknown, never guessed]
+Recommended, not applied:
 
-Remaining scope: [areas outside the fixed pass, or "none"]
+- [Change, one line]
+  Removes: [the cost or friction]
+  Evidence: [the finding and its standing]
+  Not applied because: [inferred or unverified, a single instance, report-only, source not writable, or a failed write or check with its output]
 
-Capture recommendation: [topic-file writes recommended to compound under the keep-why fold; this skill writes none]
+"None" under a heading when it is empty. Order each list by severity, then evidence strength.
 
 ## Gaps (all modes)
 
@@ -111,4 +159,4 @@ Capture recommendation: [topic-file writes recommended to compound under the kee
 
 ## Capture pointers (all modes)
 
-[Learnings recommended to compound or autolearn; rationale topic records recommended to compound. Names the owning skill per pointer; this skill writes none of those surfaces.]
+[Learnings recommended to compound. Names the owning skill per pointer; this skill writes none of those surfaces.]
