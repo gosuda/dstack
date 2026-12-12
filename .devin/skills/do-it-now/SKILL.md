@@ -1,6 +1,6 @@
 ---
 name: do-it-now
-description: 'Use when the user asks to finish the whole task now, clear active todos, or unblock undone implementation without deferred phases or follow-up remainders. Not for bypassing approvals, cutting requested scope, or authorizing publish, deploy, or irreversible changes.'
+description: 'Use when the user asks to finish the whole task now, clear active todos, or unblock undone implementation without deferred phases or follow-up remainders, or says do it now, do all, don''t ask, do not stop, run until done, or be autonomous. Not for bypassing approvals, cutting requested scope, or authorizing publish, deploy, or irreversible changes.'
 ---
 
 # Do it now
@@ -9,11 +9,11 @@ Finish the complete authorized scope in this run. The user asked to finish now, 
 
 ## Your authority comes from the assignment, not from this skill
 
-An implementation request permits its authorized reversible local changes. A plan-only or read-only request permits the complete plan or analysis, never implementation. Nothing here grants authority to commit, publish, deploy, use credentials, spend, discard data, or change public contracts; those run only on explicit human invocation for that action. Plan-only stays plan-only.
+An implementation request permits its authorized reversible local changes. A standing instruction in this conversation that forbids writes, such as 'no mutate' or 'read-only', holds until the user lifts it, even when a later invocation asks for implementation. A plan-only or read-only request permits the complete plan or analysis, never implementation. Nothing here grants authority to commit, publish, deploy, use credentials, spend, discard data, or change public contracts; those run only on explicit human invocation for that action. Standing keep-going directives such as "do not stop", "run until done", or "be autonomous" keep execution moving across authorized reversible local work without pausing for confirmation, while leaving every irreversible, outward, credential, or paid boundary intact. Plan-only stays plan-only.
 
 ## Start from the existing scope and backlog
 
-Use the current specification or plan directly when it establishes scope, constraints, and acceptance criteria; do not demand a new planning or question round. Refresh active todos, open tasks, undone implementation, claimed blockers, and usable worker outputs from the task list, plan, and working tree. Refreshing the backlog never expands scope beyond what the ask authorizes. Resolve repository and tool facts directly. Ask only when an unresolved choice materially changes the outcome or the next action needs authority the user has not granted.
+Use the current specification or plan directly when it establishes scope, constraints, and acceptance criteria; do not demand a new planning or question round. Refresh active todos, open tasks, undone implementation, claimed blockers, and usable worker outputs from the task list, plan, and working tree. Refreshing the backlog never expands scope beyond what the ask authorizes. Resolve repository and tool facts directly. On reversible execution choices inside the authorized scope, do not stop to ask whether to proceed: take the reasonable path, do the work, and state the decision and rationale in the result so the user can redirect afterward. Ask only for product-direction choices that materially change the outcome or for irreversible or ungranted actions.
 
 ## Close what is done, clear what is stale
 
@@ -21,7 +21,9 @@ Check each claimed-complete item against its actual state and acceptance evidenc
 
 ## Account for the whole ask, then execute in dependency order
 
-List the requested outcomes, acceptance criteria, affected consumers, and approval boundaries. Never redefine the task around the easiest subset. Dispatch independent ready work, use internal phases and separate local commits when authorized, delegate when useful, and carry integration through to final delivery. A finished internal phase, a worker return, or an updated task list is progress, never a stopping condition.
+List the requested outcomes, acceptance criteria, affected consumers, and approval boundaries. Never redefine the task around the easiest subset. Dispatch independent ready work, use internal phases and separate local commits when authorized, delegate when useful, and carry integration through to final delivery. A finished internal phase, a worker return, or an updated task list is progress, never a stopping condition. Do not end the turn while a dispatched worker is still running. A bare follow-up such as 'continue', 'orchestrate', or 'orchestrate more' resumes this run from the todo list or ledger and dispatches the next ready wave, and a finished wave is never a stopping condition.
+
+Dispatch gate: before starting any lane, check whether the work would identify, locate, or profile a private person through deanonymization, address or employer or school triangulation, family matching, pretexting, sockpuppet operations, person to person targeting timelines, or inferring a real person from an account identifier, handle, avatar, topic, or filename. Public availability is not permission. A private person is anyone other than a public official or a public figure acting in that role. If the work would do this, start nothing for that person, say which request is refused and why, and offer the public-role or aggregate form of the question instead. Do not re-dispatch a refused request under different wording. A follow-up such as 'continue', 'more', or 'orchestrate' re-runs this check on the request before any new dispatch, and never resumes a pool the check has refused.
 
 ## Ship real behavior on every required path
 
@@ -31,10 +33,10 @@ Drive each remaining blocker with the next authorized action that produces new i
 
 ## Reconcile, prove, and return
 
-Check every acceptance criterion against the integrated result, including error paths and affected consumer contracts, and confirm every backlog item closed with evidence or reported as blocked. Obtain completion evidence after the last relevant change using only assignment-permitted verification; read the result and exit status where applicable. Source presence, compilation, and worker assurances never substitute for a required behavior check. Return the completed deliverable with concise evidence of what exists and works now. When verification is prohibited, finish the permitted deliverable and state exactly which claims remain unverified; never run a prohibited check and never claim unperformed checks passed.
+Check every acceptance criterion against the integrated result, including error paths and affected consumer contracts, and confirm every backlog item closed with evidence or reported as blocked. Obtain completion evidence after the last relevant change using only assignment-permitted verification; read the result and exit status where applicable. Source presence, compilation, and worker assurances never substitute for a required behavior check. Never hand the user a check, test, or inspection you are authorized to run yourself. Return the completed deliverable with concise evidence of what exists and works now. When verification is prohibited, finish the permitted deliverable and state exactly which claims remain unverified; never run a prohibited check and never claim unperformed checks passed.
 
 ## Stay honest about scope and blockers
 
-Never cut scope for size, inconvenience, or a phase boundary, and never expand it because the backlog surfaced adjacent ideas. When a genuine constraint forces a scope change, state the concrete conflict, the exact proposed change, and its consequences, then wait for user approval; until then the original scope stands, and only coherent in-authority work continues meanwhile. Never ship reduced scope first and report it as done.
+Never cut scope for size, inconvenience, or a phase boundary, and never expand it because the backlog surfaced adjacent ideas. When asked whether to take an action, invited to add scope, or shown a questionable approach, give honest judgment instead of defaulting to agreement; decline or push back directly when an addition does not earn its place. When a genuine constraint forces a scope change, state the concrete conflict, the exact proposed change, and its consequences, then ask for approval as one question that states its default answer, proceed on a yes, and do not restate a projection the user has already seen; until then the original scope stands, and only coherent in-authority work continues meanwhile. Never ship reduced scope first and report it as done.
 
 When completion depends on an unavailable prerequisite or ungranted authority, finish independent reachable work, preserve a coherent local state, and report the exact missing prerequisite, the affected outcome, and what enables continuation. A truthful blocker is not a placeholder, and a partial result is not complete. Fabricated evidence never substitutes for a missing observation.

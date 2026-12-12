@@ -1,56 +1,75 @@
 ---
 name: simplify
-description: 'Use when the user asks to simplify a change-set, diff, branch, or module and the right level is not yet decided; routes each cut to the simplification skill that owns it.'
+description: 'Use when the user asks to simplify a change-set, diff, branch, module, file set, or dependency slice without losing required behavior, or to refactor through a behavior-preserving restructure that pins the contract and migrates callers, removing dead code, unused settings, and redundant wrappers or routing structural cuts to the owning level.'
 ---
 
-# Simplify: send each cut to the level that owns it
+# Simplify
 
-A simplification request is a routing problem, not a line-count problem. The diff that triggered the ask is entry evidence only: it points at where to look, never decides how far the cut goes. Polishing hunks while the real weight sits one call away in an untouched caller, a shallow module layer, or a second artifact class is how naive passes fail. This skill looks at the changed code plus the callers, module boundaries, and dependencies around it, sends each piece of work to the skill that owns that level, and integrates everything into one proven outcome.
+A simplification request looks past the diff hunks to the callers, module boundaries, and dependency edges around them. You either execute module-interior and dependency-slice simplification directly here with all in-scope callers migrated, or route cuts that belong to another level while integrating everything into one verified outcome.
 
-## Start with the change, then look around it
+All writes are reversible local writes inside VCS-tracked paths in scope plus proven internal callers, their tests, and doc pointers, with version control as rollback and zero remote mutation. Cuts at a boundary surface (public API, wire or on-disk format, partner config, plugin point, or stored data) wait for an explicit recorded yes; on silence, keep the boundary intact.
 
-Resolve what is actually under review before judging anything. An explicit `simplify against <ref>` bypasses everything else and diffs against that revision directly. Otherwise resolve the base from pull-request evidence, then the upstream tracking branch, then the remote default branch, in that order; never guess `main` or `master`, and never fall back to a working-tree-only diff on a branch with committed history but no resolved base, since that silently drops committed work. If no base resolves, stop and ask for one. An unborn HEAD means user-named files only; a root commit means the working tree is the scope. Read authorized untracked files alongside the tracked diff, never delete an untracked file, and name meaningful unauthorized untracked files as remaining work rather than silently ignoring them. An empty result after all valid resolutions is exit 11: nothing to do.
+## 1. Resolve the scope and inspect surroundings
 
-Two words change the reach. `simplify --surgical`, `added lines only`, or `no caller moves` clamps the whole run to the diff hunks, remove-only, with no caller migration. Without those words the default reach covers added lines, modified lines, and the affected structure the change forces: proven in-tree callers the simplification cannot land clean without.
+Resolve what is under review before judging anything:
 
-Then inspect the surroundings, not just the hunks: who calls the touched code, which module or contract boundary it sits on, and which dependencies or artifact classes move with it. A finding whose level is still unclear after that inspection is reported as a candidate with file, line, and reason, never force-applied at the wrong level.
+- An explicit `simplify against <ref>` diffs against that revision directly.
+- A named path, file set, or module without a ref becomes the complete authorized surface itself (not just recently touched lines), evaluated in `module` mode or `dependency` mode (adding entering and leaving imports, re-exports, feature flags, and build edges).
+- Otherwise resolve the base from pull-request evidence, then upstream tracking branch, then remote default branch; never guess `main` or `master`, and never fall back to a working-tree-only diff when committed branch history exists. Stop and ask if no base resolves. Read authorized untracked files alongside tracked changes without deleting them. An empty diff after resolution is exit `11`.
 
-## Where each cut belongs
+`simplify --surgical`, `added lines only`, or `no caller moves` restricts the run to remove-only edits inside the diff hunks with no caller migration. Without those flags, cover added lines, modified lines, and affected callers or module structure.
 
-Each scope goes to exactly one owner, with disjoint scopes and no double coverage:
+Inspect callers, contract boundaries, dependencies, and artifact classes before deciding a cut. Derive the consumer contract and real invariants (protocol, error, security, persistence, compatibility) from call sites, tests, and public signatures, never from internals. Load `references/quality.md` when triaging structural shape signals in a module interior, and `references/efficiency.md` when cost signals ride along with a structural route.
 
-- A change that is still being written or restructured, or a question asked before adding a helper, wrapper, config key, branch, or dependency, belongs to `minimalism-driven`: smallest form that satisfies the ask, deletion before replacement before addition, no adjacent improvements.
-- Weight carried by comments belongs to `no-comments`: the knowledge moves first into names, control flow, domain types, tests, or the existing design record, and only then does the comment go. Legal notices, tool directives, and public documentation without an equivalent home never move.
-- One named module, file set, or dependency slice whose interior shrinks while its consumer contract holds belongs to `code-simplification`, including code-debris or codecleanup (code cleanup) in that scope: classify every divergence essential or residue, collapse shallow layers into their surviving owners, migrate all in-scope callers in the same change.
-- A layout that must change, collapsing modules, crates, or dependency edges, belongs to `architecture-simplification`. That skill fires on explicit human invocation only and executes an approved scope slice by slice; a smaller cleanup never promotes itself into it.
-- Residue spread across more than one artifact class, code plus docs, tests, config, workflows, or generated sources with the observable boundary unchanged, belongs to `guillotine`: candidate ledger plus proof from both directions before any cut.
-- A cut that removes a consumer-facing surface, compat shims, adapters, feature flags, or version gates, belongs to `refactor-break-compat`: exact demolition manifest with consequences previewed, explicit human confirmation, then one atomic cutover with every caller rewritten and no shim or alias left behind.
+This step is done when the scope, mode, consumer contract, and invariant checks are recorded.
 
-Shape signals that help triage module interiors live in `references/quality.md`; cost signals that ride along with a structural route live in `references/efficiency.md`. Both are triage aids, not detectors: the owning skill above decides.
+## 2. Classify each cut by level, or essential versus residue
 
-## Running the route
+Each scope belongs to one owner with disjoint write sets:
 
-Simplify itself is the single integration owner. It dispatches disjoint scopes to their owners, sequences dependent rewrites so boundary-gated cuts land after the interior they depend on, and every routee result comes back through simplify for integration: no owner merges past the others, and unrelated repo-wide expansion is never in scope. Structures the inspection clears stay untouched.
+- Module interior, file set, or dependency slice shrinking inside its consumer contract (including dead code, unused imports/settings, and shallow layers): handle directly here.
+- An addition still taking shape before adding a helper, wrapper, config key, or dependency: `minimalism-driven`.
+- Weight carried by explanatory comments (excluding legal notices, tool directives, and public docs without another home): `no-comments`.
+- Collapsing modules, crates, or dependency-graph layout on an approved direction (explicit human invocation only): `architecture-simplification`.
+- Residue spread across multiple artifact classes (code, docs, tests, config, workflows, generated sources) with the boundary unchanged: `guillotine`.
+- Removing a consumer-facing surface, compat shim, adapter, or version gate on explicit recorded yes: `refactor-break-compat`.
 
-What holds at every level, carried here so no route needs re-derivation: all writes are reversible local writes with version control as the rollback, and there is no remote mutation. A cut that reaches a live consumer surface, stored data, or anything non-reversible waits for an explicit yes; on silence the surface stays and a compat removal hands to `refactor-break-compat` with file, line, evidence, and reason. No compatibility alias, shim, tombstone, dual path, or deprecated wrapper survives any route. A red baseline stops all cutting before it starts; after each increment run the narrowest applicable verifier first, then the repository's own test command, reverting the increment on red. Test edits are mechanical migration to the new contract only, each with a recorded reason; deleting, suppressing, skipping, or weakening tests to force green is never done here. Close with a ghost sweep: string references to every removed concept across code, tests, docs, configs, and messages must resolve to nothing or the candidate is reclassified not-dead.
+For any change larger than an edit visible at a glance, work in five steps in strict order: question the requirement (verify who owns it and why it exists instead of accepting a ticket, linter note, or legacy behavior as reason; flag an unjustified requirement for human confirmation if dropping it crosses a boundary), delete unnecessary parts, flags, layers, retries, or steps before tuning anything, optimize only what survives (consolidating parallel caller copies and wrapper-on-wrapper boundaries), accelerate the edit, build, check, and review loop on surviving paths, and automate last only when precision and reviewability justify it.
+
+For module-interior and dependency-slice cuts handled here, walk every reachable function, branch, and edge and classify each divergence as essential (fold into the general case) or residue (cut with a one-line reason). Guard both axes of reader load: layers between question and answer, and hidden or mutable state a reader must hold in mind. Challenge shallow layers first (forwarding tiers, single-use layers, adapters with no second implementation, pass-through modules, depth with no decision boundary) and collapse them into their surviving owners unless a named invariant requires them. Shrink state scope toward the narrowest lifetime: prefer return values over mutations, locals over fields, fields over module state, and module state over globals; derive values instead of synchronizing copies; enforce an invariant once at the boundary rather than in every consumer. If a reader cannot quickly answer where a value comes from and what can change it, cut layers or shrink state scope.
+
+Require proof before cutting dead weight: a field is dead only when written and never read across all receiver forms (`self.`, `this.`, Go receiver); a flag or config key is dead only when every environment agrees it lost; a wrapper is redundant only when it does pure forwarding with no validation, error mapping, instrumentation, or boundary role; an import or build edge is dead only when zero static, dynamic, reflective, or plugin consumers remain. Keep anything with reflective serialization/DI markers or uncertain live consumers.
+
+This step is done when every item in scope has one owner or an essential/residue classification and every boundary cut has a recorded yes or no.
+
+## 3. Cut, migrate callers, and prove each increment
+
+Before the first structural cut that reshapes code (merging layers, moving responsibility, reshaping an interface), pin the observable contract: run an existing test suite covering the boundary, or a before-and-after output comparison through the public entry point, and see it pass on the untouched code. Type checks and linters do not count as a pin. If no such check can exercise the behavior, stop and name the missing seam before cutting. After the final increment, rerun the same check through the real public entry point (CLI, API, library call, or UI) as the equivalence proof. A pure deletion of dead code is proven by the verifier below alone.
+
+Run the baseline verifier first. If new baseline failures exist (outside matching pre-recorded baseline failures on untouched files), stop before cutting.
+
+Delete residue, collapse special cases into the general case, inline single-use indirection, and migrate every in-scope caller, test reference, and doc pointer in the same change. Leave zero shims, aliases, tombstones, dual paths, or deprecated wrappers behind. Apply cuts as atomic single-concern commits (or uncommitted increments when the caller withholds commit authority).
+
+After each increment, run the narrowest applicable verifier and then the repository's own test command, plus every named invariant check; revert the increment immediately on red. Test edits cover mechanical migration to the new internal contract only (or approved contract updates with reasons), never deleting, suppressing, or weakening assertions. For non-trivial changes, run one second pass over the surviving result after verification passes, because removing the first layer of residue often exposes further dead wrappers or state. Close with a ghost sweep across code, tests, docs, configs, env/deployment wiring, errors, and logs so zero stale references to removed symbols remain.
 
 ## What comes back
 
-One integrated result: the cuts applied per owning skill with their commits, every migrated caller, boundary decisions with their yes or no evidence, reverted increments with failing checks, ghost-sweep result, and verifier evidence.
+Return the integrated result: any requirement questioned and its disposition, cuts applied per level with commits (or `uncommitted`), migrated callers, boundary decisions, reverted increments, ghost-sweep outcome, and verifier evidence. Emit the exact `simplify result` block for callers (`0` clean, `11` empty diff, `12` empty survivor set, `13` auto-reverted regression, `14` new bloat caught and chain reverted, `15` mixed-concern commit):
 
-Terminal classification keeps the long-standing meanings its consumers rely on, including the autopilot G2 gate which passes on 0, 11, and 12, absorbs a self-reverted 13, and halts for human re-planning on 14 and 15:
+```text
+simplify result
+code:      <0 | 11 | 12 | 13 | 14 | 15>
+base:      <resolved base and how it was resolved>
+cuts:      <owner skill and commit per cut, or uncommitted | none>
+verifier:  <command and exit code after the last increment>
+inherited: <failures whose identity matches the baseline and whose files no cut touched, left as found | none>
+```
 
-| Code | Meaning |
+A finding whose level stays unclear is reported as a candidate rather than force-applied, and line delta is reported evidence only, never a target.
+
+## Reach for more only when
+
+| File | Load when |
 |---|---|
-| 0 | Clean: compressed at the right levels, checks green, no residue |
-| 11 | Empty diff after all resolutions; nothing to do |
-| 12 | Findings existed but the survivor set was empty; report attached, no patch |
-| 13 | A fix regressed behavior; that commit auto-reverted, prior green commits remain |
-| 14 | The post-fix audit caught new bloat in the simplify chain; the chain reverted |
-| 15 | A commit mixed more than one concern; split before merge |
-
-A non-empty raw list with an empty survivor set is exit 12, never silent success. Line delta is reported evidence only, never the predicate; no percentage or count target is accepted.
-
-## What simplify never does
-
-It never re-derives a module blind to dodge a handoff, never cuts a boundary surface on silence, never widens scope past the named change plus its proven callers, and never leaves two owners cutting the same lines. Anything beyond the forced set that no route owns is emitted as a candidate with file, line, and reason, not dropped and not force-applied.
+| `references/quality.md` | Triaging structural shape signals inside a change or module interior |
+| `references/efficiency.md` | Cost signals (recomputed work, leaks, hot-path bloat) accompany a structural simplification route |

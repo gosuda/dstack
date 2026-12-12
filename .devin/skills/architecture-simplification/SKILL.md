@@ -1,6 +1,6 @@
 ---
 name: architecture-simplification
-description: 'Use when the user explicitly asks to simplify an architecture, collapse modules or crates, or cut a dependency graph within approved boundaries. Executes an approved layout direction slice by slice. Not for single-module cleanup: use code-simplification. Not for layout planning from nothing: use architect. Not for blind re-derivation: use breaking-driven.'
+description: 'Use when the user explicitly asks to simplify an architecture, collapse modules or crates, or cut a dependency graph within approved boundaries. Executes an approved layout direction slice by slice. Not for single-module cleanup: use simplify. Not for layout planning from nothing: use architect. Not for blind re-derivation: use breaking-driven.'
 ---
 
 # Architecture simplification
@@ -21,7 +21,7 @@ Derive the preserved contracts from call sites, tests, signatures, wire shapes, 
 
 ## Judge every module by the decisions it hides
 
-A surviving module earns its place by hiding exactly one family of decisions behind a contract its callers can rely on. Shared language, after Matt Pocock's codebase-design work: a **module** is anything with an interface and an implementation, at any scale; the **interface** is every fact a caller must know (types, invariants, ordering, errors, configuration, performance), not just the type-level surface; **depth** is behavior hidden per unit of interface learned; a **seam** is where behavior can be substituted or tested in isolation; an **adapter** is the concrete thing sitting at a seam. Depth buys callers leverage and maintainers locality: fix once, fixed everywhere.
+A surviving module earns its place by hiding exactly one family of decisions behind a contract its callers can rely on. Shared language, after Matt Pocock's codebase-design work: a module is anything with an interface and an implementation, at any scale; the interface is every fact a caller must know (types, invariants, ordering, errors, configuration, performance), which reaches past the type-level surface; depth is behavior hidden per unit of interface learned; a seam is where behavior can be substituted or tested in isolation; an adapter is the concrete thing sitting at a seam. Depth buys callers leverage and maintainers locality: fix once, fixed everywhere.
 
 Classify each in-scope module as an essential owner (keep, or merge into as the surviving owner, with a one-line reason naming the decision family) or as residue: a forwarding tier, single-use layer, duplicated owner, or dead branch of the graph, cut with a reason. Classify each edge as load-bearing, with consumer-need evidence behind it, or removable as forwarding, speculative, or superseded. Competing canonical owners are never unified on judgment alone: the survivor needs consumer-need evidence, and the losing import path migrates fully.
 
@@ -42,7 +42,7 @@ One adapter means a hypothetical seam; two justified adapters, typically product
 
 ## Never cross the product boundary on silence
 
-Interior layout (every caller in-tree, nothing persisted, shipped, externally configured, or version-promised) is re-derived without further asking. Boundary surfaces (a public API, a crate-root re-export an external example or downstream crate imports, a wire or on-disk format, live configuration, a plugin point, a version promise) need a recorded yes immediately before removal, relocation, or migration. Pause before each such cut and ask the user; proceed only on an explicit yes for that surface. On silence or no, keep the surface permanently as contract and hand the compatibility cut to `refactor-break-compat` with file, line, evidence, and reason. A boundary cut attempted on silence is restored from version control, with the surface, the missing yes, and the handoff recorded. Routing, prior approval of the interior, or a handoff from another skill never substitutes for that yes.
+Interior layout (every caller in-tree, nothing persisted, shipped, externally configured, or version-promised) is re-derived without further asking. Boundary surfaces (a public API, a crate-root re-export an external example or downstream crate imports, a wire or on-disk format, live configuration, a plugin point, a version promise) need a recorded yes immediately before removal, relocation, or migration. Pause before each such cut and ask the user; proceed only on an explicit yes for that surface. On silence or no, keep the surface permanently as contract and record the unapproved compatibility cut with file, line, evidence, and reason as deferred. A boundary cut attempted on silence is restored from version control, with the surface, the missing yes, and the deferred record noted. Routing, prior approval of the interior, or a handoff from another skill never substitutes for that yes.
 
 ## Collapse, move, and migrate in the same cut
 
@@ -51,16 +51,17 @@ Collapse the condemned modules and edges into their surviving owners; move code 
 ## Prove the layout holds
 
 After each atomic commit run the narrowest verifier (compiler or typechecker first, then the repository's own test command) and finish with the applicable end-to-end check for the subsystem. A red baseline stops all cutting and is reported first with the failing tests and end-to-end state; never cut on unproved ground. A regression reverts that slice, with the failing check recorded, while prior green slices stand.
+
 Where a boundary rule already exists as a compiler or linter import boundary, enforce the surviving edges through it and show the rule bites. Never invent weak directory-shape tests, and never write tests that restate the new layout: each check must prove an invariant or stand as adversarial proof against a plausible fault, and must survive equivalent refactors.
 
-Permitted test edits are mechanical migration to the new layout (imports, paths, fixture wiring, renamed symbols) plus assertion updates strictly required by an approved contract change, each with a recorded reason. Forbidden: deleting, suppressing, skipping, or weakening tests to force green. Test shrinkage belongs to `tests-purge-unneeded` under mutation proof; doc-only purges belong to `purge-slop-docs`. Without a verifier or end-to-end check, state exactly which claims are unproved instead of claiming done.
+Permitted test edits are mechanical migration to the new layout (imports, paths, fixture wiring, renamed symbols) plus assertion updates strictly required by an approved contract change, each with a recorded reason. Forbidden: deleting, suppressing, skipping, or weakening tests to force green. Test shrinkage beyond mechanical migration and doc-only purges are out of scope here. Without a verifier or end-to-end check, state exactly which claims are unproved instead of claiming done.
 
 ## Stop conditions and recovery
 
 - Vague or missing scope: ask for the exact path set; infer nothing.
 - Red baseline: report the failures; cut nothing.
 - Slice regression: revert the slice, record the check, keep prior green slices.
-- Boundary cut on silence: restore, record, hand off.
+- Boundary cut on silence: restore, record, and leave the compatibility cut deferred.
 - Hidden consumer: stop that surface, enumerate tokens, migrate or record no.
 - Ghost references remain: remove the survivors or roll back the slice.
 - No verifier or end-to-end: name the unproved claims.

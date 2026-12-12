@@ -54,7 +54,7 @@ Voice is the constant brand personality. Tone adapts to the reader's state:
 | Cautious (high stakes, data loss) | Serious, transparent, no nudging | "Delete account? You'll lose all data and this can't be undone." |
 | Successful (completion) | Positive, proportional, brief | "Your changes are live." |
 
-A tone shift is not voice drift. Drift is copy that reads as a different brand, not the same brand at a different moment.
+A tone shift is not voice drift. Drift is copy that reads as a different brand.
 
 ### Route the copy
 
@@ -154,7 +154,7 @@ Write `VOICE.md` only when you offered it and the user accepted. Build it from s
 
 Read `references/cta-playbook.md` before starting. It holds the interview options, the archetype decision tree, the recommendation template, the operating principles, and the named failure modes.
 
-1. Interview for five inputs in order, one at a time, skipping any the user already gave: article context, primary objective, audience and relationship, funnel stage, and mechanism preference. Offer 2 to 4 tappable options per question through the question tool, and fall back to free text only when the answer cannot be enumerated. If the user names more than one objective, ask which is primary; competing objectives are the most common cause of CTA failure. Ask about mechanism only when one could legitimately help; for skeptical or repeat-reader audiences, default to none or value-only without asking. Capture any constraint the user volunteers: length, brand voice, no popups, language, formality.
+1. Interview for five inputs in order, one at a time, skipping any the user already gave: article context, primary objective, audience and relationship, funnel stage, and mechanism preference. Offer 2 to 4 discrete options per question, and fall back to free text only when the answer cannot be enumerated. If the user names more than one objective, ask which is primary; competing objectives are the most common cause of CTA failure. Ask about mechanism only when one could legitimately help; for skeptical or repeat-reader audiences, default to none or value-only without asking. Capture any constraint the user volunteers: length, brand voice, no popups, language, formality.
 2. Map the inputs to one archetype with the decision tree.
 3. Compose the recommendation in the playbook's exact structure, and enforce the operating principles while composing.
 4. List 2 to 3 failure modes the user is at risk of, given their inputs, as a contrarian check.
@@ -166,11 +166,11 @@ Read `references/cta-playbook.md` before starting. It holds the interview option
 A hook has one job: make the reader want sentence 2. Read `references/hook-catalog.md` before generating. It holds the five levers, the type-fit table, the 18 hooks, the anti-pattern cull, language handling, and the output format.
 
 1. Confirm the brief: topic, audience, target language (EN, FR, or both), approximate length, and publication venue. If a field that changes the hooks is missing, ask before generating. If the user supplied a draft opening, carry it as Option 0; never silently discard it.
-2. Pick 3 to 4 hooks that pull different levers, not three flavors of one technique. Across the set, include at least one intellectual hook (contrarian, definition reversal, historical analogy, curiosity gap), one sensory hook (in medias res, concrete detail), and one reader-direct hook (conditional, direct problem, promise). Check each pick against the type-fit table.
+2. Pick 3 to 4 hooks that pull different levers, not three variants of one technique. Across the set, include at least one intellectual hook (contrarian, definition reversal, historical analogy, curiosity gap), one sensory hook (in medias res, concrete detail), and one reader-direct hook (conditional, direct problem, promise). Check each pick against the type-fit table.
 3. Write two candidates per hook, specific to this article. The two explore different angles (a different anecdote, statistic, or scene), not rewordings of one line.
 4. Apply the quality gates to every candidate. Specific beats abstract: name "Stripe, Shopify, Vercel" instead of "many companies", give a date instead of "recently", and state the actual finding instead of "studies show", or cut the claim. The first sentence must force the second; read each candidate cold, and if you would not read on after sentence 1, rewrite it. Replace any number or quote you cannot cite accurately with a verifiable detail, or cut it.
 5. Run every candidate through the anti-pattern cull and rewrite any match before presenting.
-6. Present in the catalog's output format, ask the user to pick through the question tool, and wait. Do not pick for them.
+6. Present in the catalog's output format, ask the user to pick, and wait. Do not pick for them.
 7. If the user says "more" or "none", write 3 new hooks with different techniques, not new candidates for the same hooks. If the user says "blend 1A and 2B", write one combined hook and check in again before going further.
 8. After the pick, say in one sentence what the hook commits the rest of the article to. A contrarian hook commits paragraphs 2 and 3 to defending the non-consensus claim; a scene opener commits the next section to resolving or deliberately delaying the scene.
 
@@ -187,7 +187,7 @@ Never fabricate a number, testimonial, statistic, or quote in any mode. Use `[PL
 | cta | The inputs map to no archetype, such as a product demo on a personal blog where the author is not the product | Report the conflict and propose the closest valid archetype. Never invent one |
 | cta | Any part of the recommendation template cannot be filled | Return the blocked result naming what is missing, not a partial template |
 | hook | A material brief field is unclear | Ask before generating. Never invent a brief |
-| hook | The options collapse into flavors of one technique | Regenerate across different levers before presenting |
+| hook | The options collapse into variants of one technique | Regenerate across different levers before presenting |
 | hook | Three distinct hooks cannot be produced | Stop and name the blocker. Never present fewer than 3 options |
 
 ## What you get back

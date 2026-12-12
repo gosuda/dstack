@@ -16,7 +16,7 @@ Reach for this skill when the design is non-trivial and under-specified: a new c
 These terms stay fixed so designs, reviews, and follow-ups mean the same thing. Do not swap in near-synonyms.
 
 - Module is anything with an interface and an implementation, at any scale: a function, class, package, crate, or tier-spanning slice.
-- Interface is every fact a caller must know: types, invariants, ordering, errors, configuration, and performance behavior. Never just the type-level surface.
+- Interface is every fact a caller must know: types, invariants, ordering, errors, configuration, and performance behavior. It reaches past the type-level surface.
 - Implementation is what the interface hides.
 - Depth is behavior hidden per unit of interface learned. A deep module gives high leverage through a small interface.
 - Seam is a place where behavior can be substituted or tested in isolation without editing it in place.
@@ -25,7 +25,7 @@ These terms stay fixed so designs, reviews, and follow-ups mean the same thing. 
 
 ## Designing something new
 
-Bound the unit first: name the code, its callers, inputs, failure paths, and trust boundary. Sketch the usage surface before any implementation talk: the call plan, types, call sites, data shapes, invariants, and observable errors. Produce at least two competing sketches that each satisfy that surface and differ in structure or tradeoff, and test each against hidden complexity, leaky interfaces, unbounded scope, speculative generality, missing error and edge handling, seam placement, and testability. When every sketch has a blocking flaw, return to the usage surface and sketch again; stop once one coherent sketch has no blocking flaw. State the choice, what it costs, and which alternatives were rejected, then derive the plan: modules, interfaces, control flow, failure paths, migration, and what proof the implementation will need. Implement only when the request and authority permit; otherwise hand over the design package.
+Bound the unit first: name the code, its callers, inputs, failure paths, and trust boundary. Sketch the usage surface before any implementation talk: the call plan, types, call sites, data shapes, invariants, and observable errors. Produce at least two competing sketches that each satisfy that surface and differ in structure or tradeoff, and test each against hidden complexity, leaky interfaces, unbounded scope, speculative generality, missing error and edge handling, seam placement, and testability. When every sketch has a blocking flaw, return to the usage surface and sketch again; stop once one coherent sketch has no blocking flaw. Before writing logic, choose the core types and data structures first, sequence setup work that every later phase needs before feature work, and ask what concurrent actors share. Get the data structures right so downstream code becomes obvious. State the choice, what it costs, and which alternatives were rejected, then derive the plan: modules, interfaces, control flow, failure paths, migration, and what proof the implementation will need. Implement only when the request and authority permit; otherwise hand over the design package.
 
 ## Surveying what exists
 
@@ -53,7 +53,7 @@ Callers and tests cross the same seam: a test that must reach past the interface
 
 ## Seams, testability, and guardrails
 
-Locate each seam where a caller can substitute an alternate implementation or inject a test double; where none exists, propose the smallest interface introduction that creates one without widening the public surface. Make code testable by naming the concrete dependencies that block isolated testing and proposing seams that make them substitutable: prefer accepting dependencies over constructing them internally, returning results over mutating hidden state, and keeping the surface small. Harden only with guardrails tied to a protected invariant, such as type constraints, boundary checks, lint rules, analysis, or interface-level tests, naming the invariant each guardrail protects. Without implementation authority, stop at recommendations and mark anything not grounded in read code as inference.
+Locate each seam where a caller can substitute an external or genuinely varying implementation (including a test double). Where concrete external or varying dependencies block isolated testing, propose the smallest interface introduction that makes them substitutable without widening the public surface: prefer accepting dependencies over constructing them internally, returning results over mutating hidden state, and keeping the surface small. Never introduce test-only production seams, pass-through wrappers, or distorted production boundaries solely to ease unit testing: test meaningful invariants through real owner or cross-module boundaries and integration seams. Harden only with guardrails tied to a protected invariant, such as type constraints, boundary checks, lint rules, analysis, or interface-level tests, naming the invariant each guardrail protects. Without implementation authority, stop at recommendations and mark anything not grounded in read code as inference.
 
 ## Keeping module boundaries honest in any language
 
@@ -65,7 +65,7 @@ A deep module needs its boundary enforced by the language's own visibility and i
 - Test fixtures are reachable only from tests; nothing else imports them.
 - No dependency cycles.
 
-Choose package tiers from owner and change-reason boundaries with navigation and change costs; the usual outcome is one tier of packages under the root, which keeps the module unit unambiguous, while a package's internals nest as deep as the domain needs. Nest a package inside another only when the inner unit has its own owner or change reason and its own enforced boundary; otherwise the nesting is bureaucracy, not depth. Expose several small entry points rather than funneling everything through one giant barrel that re-exports a whole subtree. Layering, which packages may depend on which, is a separate opt-in concern recorded alongside the boundary rules, not folded into them. Size depth and width from the domain and from navigation and change costs, never from an arbitrary cap; no empty layer towers, no folder-per-class bureaucracy.
+Choose package tiers from owner and change-reason boundaries with navigation and change costs; the usual outcome is one tier of packages under the root, which keeps the module unit unambiguous, while a package's internals nest as deep as the domain needs. Nest a package inside another only when the inner unit has its own owner or change reason and its own enforced boundary; otherwise the nesting is bureaucracy, not depth. Expose several small entry points rather than funneling everything through one giant barrel that re-exports a whole subtree. Layering, which packages may depend on which, is a separate opt-in concern recorded alongside the boundary rules, not folded into them. Size depth and width from the domain and from navigation and change costs, never from an arbitrary cap; no empty layers stacked on one another, no folder-per-class bureaucracy.
 
 Wire the boundary check into the repo's own verification: use the existing checker and config where one exists (merge the rules in and say what was added, never overwrite blindly), add the narrowest static boundary check the language supports where none exists, and fold it into the same umbrella command that already runs typecheck or tests. Prove the check bites on the real tree: run it clean, introduce a temporary deep import, observe it fail on the entry-point rule, revert, and run clean again. If the violation does not fail, the wiring is wrong, so fix it before finishing. One interface-hiding rule set covers how to import; layering rules cover which packages may depend on which.
 
@@ -89,3 +89,12 @@ Wire the boundary check into the repo's own verification: use the existing check
 Hand back, in the reply rather than a file unless the user asks for one, a design package with the bounded scope; the usage surface or candidate findings with the smallest visual; competing sketches or the targeted-module recommendation; depth, deletion-test, seam, adapter, dependency, and testability findings; the chosen design and rejected alternatives; implementation sequence, failure paths, migration, and proof requirements; changed-file bounds and rollback; and one terminal label: `done`, `no-design-needed`, `no-candidate`, `blocked`, `blocked-by-decision`, `failed-edit`, `non-converged-interface`, or `partial-result`.
 
 Record only material that a future reader needs to reuse or avoid repeating the work: established domain terms in the local glossary, and a decision record only when the rejection reason is load-bearing. Never invent a mandatory report or log for its own sake.
+
+## Reach for more only when
+
+| File | Load when |
+|---|---|
+| `references/survey-ranking.md` | Surveying an existing codebase and scoring or formatting shallow-module candidates |
+| `references/deepening.md` | Deepening a chosen module and classifying its dependencies |
+| `references/interface-design.md` | Comparing radically different interface alternatives for a module |
+| `references/language-anchors.md` | Anchoring module boundary rules and visibility enforcement in a specific language |

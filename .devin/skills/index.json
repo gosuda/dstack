@@ -1,7 +1,7 @@
 {
   "schema": "odin-devin-skill-mirror/v1",
-  "sourceRepository": "https://github.com/gosuda/dalcom-skills",
-  "releaseVersion": "2.1.13",
+  "sourceRepository": "https://github.com/gosuda/The-Dalcom-Skills",
+  "releaseVersion": "2.2.11",
   "generator": "scripts/sync-outline-skills.mjs",
   "skills": [
     {
@@ -12,6 +12,16 @@
     {
       "slug": "abstract-well",
       "plugin": "dstack-core",
+      "files": 2
+    },
+    {
+      "slug": "accessibility-engineering",
+      "plugin": "dstack-design",
+      "files": 3
+    },
+    {
+      "slug": "agent-evals",
+      "plugin": "dstack-testing",
       "files": 2
     },
     {
@@ -35,11 +45,6 @@
       "files": 2
     },
     {
-      "slug": "artifact-arena",
-      "plugin": "dstack-run",
-      "files": 2
-    },
-    {
       "slug": "askme",
       "plugin": "dstack-core",
       "files": 2
@@ -57,7 +62,7 @@
     {
       "slug": "ast-grep",
       "plugin": "dstack-code",
-      "files": 14
+      "files": 6
     },
     {
       "slug": "atomic-issues-prs",
@@ -67,12 +72,12 @@
     {
       "slug": "audit-project",
       "plugin": "dstack-core",
-      "files": 5
+      "files": 3
     },
     {
-      "slug": "autolearn",
+      "slug": "autodecide",
       "plugin": "dstack-core",
-      "files": 8
+      "files": 2
     },
     {
       "slug": "automatic-freeform-graphs-design",
@@ -90,24 +95,24 @@
       "files": 2
     },
     {
-      "slug": "autoplan-and-autopilot",
-      "plugin": "dstack-core",
-      "files": 2
-    },
-    {
       "slug": "autowatch",
       "plugin": "dstack-core",
-      "files": 2
+      "files": 4
     },
     {
       "slug": "bakeoff",
       "plugin": "dstack-planning",
+      "files": 3
+    },
+    {
+      "slug": "benchmark-checklist",
+      "plugin": "dstack-performance",
       "files": 2
     },
     {
       "slug": "brainstorm",
       "plugin": "dstack-core",
-      "files": 16
+      "files": 6
     },
     {
       "slug": "breaking-driven",
@@ -115,14 +120,9 @@
       "files": 2
     },
     {
-      "slug": "browser-qa",
-      "plugin": "dstack-testing",
-      "files": 2
-    },
-    {
       "slug": "browser-testing",
       "plugin": "dstack-testing",
-      "files": 2
+      "files": 3
     },
     {
       "slug": "buzzword-hijack",
@@ -165,14 +165,19 @@
       "files": 8
     },
     {
+      "slug": "chaos-testing",
+      "plugin": "dstack-testing",
+      "files": 2
+    },
+    {
       "slug": "ci-cd",
       "plugin": "dstack-infra",
-      "files": 7
+      "files": 3
     },
     {
       "slug": "ci-fix",
       "plugin": "dstack-core",
-      "files": 4
+      "files": 5
     },
     {
       "slug": "clarify",
@@ -180,18 +185,13 @@
       "files": 2
     },
     {
+      "slug": "cli-for-agents",
+      "plugin": "dstack-code",
+      "files": 2
+    },
+    {
       "slug": "code-generation-and-backends",
       "plugin": "dstack-native",
-      "files": 2
-    },
-    {
-      "slug": "code-review",
-      "plugin": "dstack-core",
-      "files": 2
-    },
-    {
-      "slug": "code-simplification",
-      "plugin": "dstack-core",
       "files": 2
     },
     {
@@ -210,19 +210,9 @@
       "files": 2
     },
     {
-      "slug": "commit-push-main",
-      "plugin": "dstack-git",
-      "files": 2
-    },
-    {
       "slug": "commit-push-pr",
       "plugin": "dstack-core",
-      "files": 3
-    },
-    {
-      "slug": "competitive-content",
-      "plugin": "dstack-marketing",
-      "files": 2
+      "files": 4
     },
     {
       "slug": "competitive-intelligence",
@@ -231,7 +221,7 @@
     },
     {
       "slug": "compile-3d-workflow",
-      "plugin": "dstack-visual",
+      "plugin": "dstack-planning",
       "files": 2
     },
     {
@@ -247,12 +237,17 @@
     {
       "slug": "compound",
       "plugin": "dstack-core",
-      "files": 6
+      "files": 8
     },
     {
       "slug": "concurrency-debugging",
       "plugin": "dstack-native",
       "files": 2
+    },
+    {
+      "slug": "constraint-driven",
+      "plugin": "dstack-core",
+      "files": 3
     },
     {
       "slug": "content-evidence-brief",
@@ -265,17 +260,7 @@
       "files": 4
     },
     {
-      "slug": "contraint-driven",
-      "plugin": "dstack-core",
-      "files": 3
-    },
-    {
       "slug": "control-cli",
-      "plugin": "dstack-testing",
-      "files": 2
-    },
-    {
-      "slug": "control-ui",
       "plugin": "dstack-testing",
       "files": 2
     },
@@ -300,11 +285,6 @@
       "files": 2
     },
     {
-      "slug": "cross-lens-converge",
-      "plugin": "dstack-planning",
-      "files": 2
-    },
-    {
       "slug": "cybernetic-loop",
       "plugin": "dstack-run",
       "files": 2
@@ -317,11 +297,6 @@
     {
       "slug": "decision-rationale-gaps",
       "plugin": "dstack-planning",
-      "files": 2
-    },
-    {
-      "slug": "decoded-memo-retention",
-      "plugin": "dstack-performance",
       "files": 2
     },
     {
@@ -341,7 +316,7 @@
     },
     {
       "slug": "deps-upgrade",
-      "plugin": "dstack-code",
+      "plugin": "dstack-core",
       "files": 2
     },
     {
@@ -351,7 +326,7 @@
     },
     {
       "slug": "design-gate-brainstorming",
-      "plugin": "dstack-design",
+      "plugin": "dstack-planning",
       "files": 2
     },
     {
@@ -405,6 +380,11 @@
       "files": 2
     },
     {
+      "slug": "developer-pricing",
+      "plugin": "dstack-marketing",
+      "files": 2
+    },
+    {
       "slug": "developer-publishing",
       "plugin": "dstack-marketing",
       "files": 2
@@ -422,7 +402,7 @@
     {
       "slug": "developer-social-drafts",
       "plugin": "dstack-marketing",
-      "files": 2
+      "files": 3
     },
     {
       "slug": "developer-utility-growth",
@@ -442,6 +422,11 @@
     {
       "slug": "diamond-task",
       "plugin": "dstack-run",
+      "files": 2
+    },
+    {
+      "slug": "differential-testing",
+      "plugin": "dstack-testing",
       "files": 2
     },
     {
@@ -472,7 +457,7 @@
     {
       "slug": "doubt-driven",
       "plugin": "dstack-core",
-      "files": 3
+      "files": 2
     },
     {
       "slug": "drift-detect",
@@ -480,9 +465,24 @@
       "files": 3
     },
     {
+      "slug": "dstack-guide",
+      "plugin": "dstack-core",
+      "files": 21
+    },
+    {
       "slug": "dynamic-linking",
       "plugin": "dstack-native",
       "files": 3
+    },
+    {
+      "slug": "e2e",
+      "plugin": "dstack-testing",
+      "files": 2
+    },
+    {
+      "slug": "e2e-light",
+      "plugin": "dstack-testing",
+      "files": 2
     },
     {
       "slug": "elf-inspection",
@@ -491,7 +491,7 @@
     },
     {
       "slug": "enforce-workflow-constraints",
-      "plugin": "dstack-core",
+      "plugin": "dstack-run",
       "files": 2
     },
     {
@@ -515,17 +515,17 @@
       "files": 2
     },
     {
+      "slug": "exploratory-testing",
+      "plugin": "dstack-testing",
+      "files": 2
+    },
+    {
       "slug": "explore",
       "plugin": "dstack-core",
       "files": 2
     },
     {
       "slug": "fastopt",
-      "plugin": "dstack-performance",
-      "files": 2
-    },
-    {
-      "slug": "fastopt-extreme",
       "plugin": "dstack-performance",
       "files": 2
     },
@@ -546,7 +546,7 @@
     },
     {
       "slug": "first-load-byte-reduction",
-      "plugin": "dstack-code",
+      "plugin": "dstack-performance",
       "files": 2
     },
     {
@@ -557,6 +557,11 @@
     {
       "slug": "fixed-view-visual-benchmark",
       "plugin": "dstack-design",
+      "files": 2
+    },
+    {
+      "slug": "formal-verification-skill",
+      "plugin": "dstack-testing",
       "files": 2
     },
     {
@@ -596,18 +601,8 @@
     },
     {
       "slug": "fuzzing",
-      "plugin": "dstack-fuzzing",
-      "files": 3
-    },
-    {
-      "slug": "fuzzing-dictionary",
-      "plugin": "dstack-fuzzing",
-      "files": 2
-    },
-    {
-      "slug": "fuzzing-obstacles",
-      "plugin": "dstack-fuzzing",
-      "files": 3
+      "plugin": "dstack-security",
+      "files": 5
     },
     {
       "slug": "gate-and-merge",
@@ -627,12 +622,12 @@
     {
       "slug": "generate-my-taste",
       "plugin": "dstack-skills",
-      "files": 6
+      "files": 4
     },
     {
       "slug": "git-branchless",
       "plugin": "dstack-git",
-      "files": 5
+      "files": 4
     },
     {
       "slug": "git-cleanup",
@@ -642,7 +637,7 @@
     {
       "slug": "github-solution-research",
       "plugin": "dstack-research",
-      "files": 7
+      "files": 4
     },
     {
       "slug": "goal-prompt-drafting",
@@ -662,7 +657,7 @@
     {
       "slug": "grill-core",
       "plugin": "dstack-core",
-      "files": 2
+      "files": 14
     },
     {
       "slug": "ground-latest",
@@ -687,12 +682,12 @@
     {
       "slug": "handoff",
       "plugin": "dstack-core",
-      "files": 4
+      "files": 3
     },
     {
       "slug": "heaptrack",
       "plugin": "dstack-performance",
-      "files": 3
+      "files": 2
     },
     {
       "slug": "how",
@@ -700,39 +695,19 @@
       "files": 2
     },
     {
-      "slug": "humaniseur-fr",
+      "slug": "humanizer-plain",
       "plugin": "dstack-writing",
-      "files": 2
+      "files": 6
     },
     {
-      "slug": "humanizer-korean-plain",
-      "plugin": "dstack-writing",
-      "files": 5
-    },
-    {
-      "slug": "humanizer-korean-ste",
+      "slug": "humanizer-ste",
       "plugin": "dstack-writing",
       "files": 4
-    },
-    {
-      "slug": "humanizer-plain-english",
-      "plugin": "dstack-writing",
-      "files": 2
-    },
-    {
-      "slug": "humanizer-simple-english-asd-ste100",
-      "plugin": "dstack-writing",
-      "files": 2
     },
     {
       "slug": "ideate-multiple-agents",
-      "plugin": "dstack-planning",
-      "files": 4
-    },
-    {
-      "slug": "idiomatic-rust",
-      "plugin": "dstack-rust",
-      "files": 13
+      "plugin": "dstack-core",
+      "files": 2
     },
     {
       "slug": "implement-spec",
@@ -755,37 +730,22 @@
       "files": 2
     },
     {
-      "slug": "issue-triage",
-      "plugin": "dstack-git",
-      "files": 2
-    },
-    {
       "slug": "kernel-internals",
       "plugin": "dstack-native",
       "files": 2
     },
     {
-      "slug": "learning-retrospective",
-      "plugin": "dstack-learn",
-      "files": 2
-    },
-    {
-      "slug": "leave-only-first-principle",
-      "plugin": "dstack-core",
-      "files": 2
-    },
-    {
       "slug": "let-fate-decide",
-      "plugin": "dstack-core",
+      "plugin": "dstack-planning",
       "files": 97
     },
     {
-      "slug": "libfuzzer",
-      "plugin": "dstack-fuzzing",
+      "slug": "lighter-checks",
+      "plugin": "dstack-testing",
       "files": 2
     },
     {
-      "slug": "lighter-checks",
+      "slug": "load-testing",
       "plugin": "dstack-testing",
       "files": 2
     },
@@ -795,18 +755,8 @@
       "files": 3
     },
     {
-      "slug": "make-pr-easy-to-review",
-      "plugin": "dstack-git",
-      "files": 2
-    },
-    {
       "slug": "map-corpus",
       "plugin": "dstack-learn",
-      "files": 3
-    },
-    {
-      "slug": "marketing-assumption-grill",
-      "plugin": "dstack-marketing",
       "files": 2
     },
     {
@@ -820,9 +770,9 @@
       "files": 2
     },
     {
-      "slug": "memory-clean",
+      "slug": "memories",
       "plugin": "dstack-knowledge",
-      "files": 5
+      "files": 9
     },
     {
       "slug": "memory-model",
@@ -830,13 +780,13 @@
       "files": 3
     },
     {
-      "slug": "memory-update",
-      "plugin": "dstack-knowledge",
-      "files": 7
-    },
-    {
       "slug": "mermaid-to-proverif",
       "plugin": "dstack-security",
+      "files": 2
+    },
+    {
+      "slug": "metamorphic-testing",
+      "plugin": "dstack-testing",
       "files": 2
     },
     {
@@ -895,14 +845,9 @@
       "files": 2
     },
     {
-      "slug": "nodejs-graceful-shutdown",
-      "plugin": "dstack-typescript",
-      "files": 2
-    },
-    {
       "slug": "nodejs-service-foundations",
       "plugin": "dstack-typescript",
-      "files": 2
+      "files": 3
     },
     {
       "slug": "observability",
@@ -922,7 +867,7 @@
     {
       "slug": "onboard",
       "plugin": "dstack-learn",
-      "files": 3
+      "files": 2
     },
     {
       "slug": "open-source-adoption",
@@ -932,7 +877,7 @@
     {
       "slug": "optimize",
       "plugin": "dstack-performance",
-      "files": 6
+      "files": 2
     },
     {
       "slug": "optimize-extremely",
@@ -942,6 +887,11 @@
     {
       "slug": "orchestration-patterns",
       "plugin": "dstack-run",
+      "files": 2
+    },
+    {
+      "slug": "organize-directories",
+      "plugin": "dstack-core",
       "files": 2
     },
     {
@@ -985,24 +935,209 @@
       "files": 2
     },
     {
-      "slug": "pr-review-canvas",
-      "plugin": "dstack-visual",
-      "files": 2
+      "slug": "practice-axum",
+      "plugin": "dstack-code",
+      "files": 8
     },
     {
-      "slug": "pr-walkthrough",
-      "plugin": "dstack-visual",
-      "files": 2
+      "slug": "practice-bash",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-c",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-cpp",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-csharp",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-dart",
+      "plugin": "dstack-code",
+      "files": 8
+    },
+    {
+      "slug": "practice-django",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-elixir",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-express",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-fastapi",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-gleam",
+      "plugin": "dstack-code",
+      "files": 8
+    },
+    {
+      "slug": "practice-go",
+      "plugin": "dstack-code",
+      "files": 43
+    },
+    {
+      "slug": "practice-haskell",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-hono",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-java",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-kotlin",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-lean",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-logos",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-lua",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-mojo",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-nestjs",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-next",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-nim",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-ocaml",
+      "plugin": "dstack-code",
+      "files": 8
+    },
+    {
+      "slug": "practice-odin",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-php",
+      "plugin": "dstack-code",
+      "files": 8
+    },
+    {
+      "slug": "practice-powershell",
+      "plugin": "dstack-code",
+      "files": 7
+    },
+    {
+      "slug": "practice-python",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-react",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-ruby",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-rust",
+      "plugin": "dstack-code",
+      "files": 17
+    },
+    {
+      "slug": "practice-scala",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-spring-boot",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-sql",
+      "plugin": "dstack-code",
+      "files": 14
+    },
+    {
+      "slug": "practice-svelte",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-swift",
+      "plugin": "dstack-code",
+      "files": 9
+    },
+    {
+      "slug": "practice-tauri",
+      "plugin": "dstack-code",
+      "files": 8
+    },
+    {
+      "slug": "practice-typescript",
+      "plugin": "dstack-code",
+      "files": 10
+    },
+    {
+      "slug": "practice-vue",
+      "plugin": "dstack-code",
+      "files": 8
+    },
+    {
+      "slug": "practice-zig",
+      "plugin": "dstack-code",
+      "files": 9
     },
     {
       "slug": "prism",
       "plugin": "dstack-planning",
       "files": 2
-    },
-    {
-      "slug": "production-go",
-      "plugin": "dstack-native",
-      "files": 39
     },
     {
       "slug": "project-findings-onto-graph",
@@ -1017,7 +1152,7 @@
     {
       "slug": "proof-driven",
       "plugin": "dstack-core",
-      "files": 5
+      "files": 2
     },
     {
       "slug": "propose-issue",
@@ -1040,9 +1175,19 @@
       "files": 3
     },
     {
-      "slug": "recall",
+      "slug": "recap-chat-changes",
       "plugin": "dstack-core",
       "files": 2
+    },
+    {
+      "slug": "reduce-ci-time",
+      "plugin": "dstack-core",
+      "files": 3
+    },
+    {
+      "slug": "reduce-compile-time",
+      "plugin": "dstack-core",
+      "files": 3
     },
     {
       "slug": "refactor-break-compat",
@@ -1050,8 +1195,13 @@
       "files": 2
     },
     {
-      "slug": "release-promotion",
-      "plugin": "dstack-marketing",
+      "slug": "reframe",
+      "plugin": "dstack-learn",
+      "files": 2
+    },
+    {
+      "slug": "release-and-deploy",
+      "plugin": "dstack-infra",
       "files": 2
     },
     {
@@ -1067,27 +1217,22 @@
     {
       "slug": "resolve",
       "plugin": "dstack-core",
-      "files": 7
+      "files": 2
     },
     {
       "slug": "resolve-merge-conflicts",
-      "plugin": "dstack-git",
+      "plugin": "dstack-core",
       "files": 2
     },
     {
       "slug": "resolve-pr-comments",
       "plugin": "dstack-core",
-      "files": 8
+      "files": 2
     },
     {
       "slug": "retro",
       "plugin": "dstack-core",
-      "files": 4
-    },
-    {
-      "slug": "retune",
-      "plugin": "dstack-core",
-      "files": 2
+      "files": 5
     },
     {
       "slug": "reverse-engineering",
@@ -1096,13 +1241,13 @@
     },
     {
       "slug": "review",
-      "plugin": "dstack-review",
-      "files": 23
+      "plugin": "dstack-core",
+      "files": 20
     },
     {
       "slug": "review-fix-loop",
       "plugin": "dstack-core",
-      "files": 3
+      "files": 5
     },
     {
       "slug": "review-plugin-submission",
@@ -1130,12 +1275,12 @@
       "files": 2
     },
     {
-      "slug": "rust-async-internals",
-      "plugin": "dstack-rust",
+      "slug": "runtime-forensics",
+      "plugin": "dstack-native",
       "files": 2
     },
     {
-      "slug": "rust-build-times",
+      "slug": "rust-async-internals",
       "plugin": "dstack-rust",
       "files": 2
     },
@@ -1172,7 +1317,7 @@
     {
       "slug": "sanitizers",
       "plugin": "dstack-native",
-      "files": 4
+      "files": 2
     },
     {
       "slug": "schedule-dependency-waves",
@@ -1190,6 +1335,11 @@
       "files": 2
     },
     {
+      "slug": "security-model",
+      "plugin": "dstack-security",
+      "files": 4
+    },
+    {
       "slug": "security-review",
       "plugin": "dstack-core",
       "files": 3
@@ -1197,6 +1347,11 @@
     {
       "slug": "setup-repo",
       "plugin": "dstack-core",
+      "files": 2
+    },
+    {
+      "slug": "sharpen",
+      "plugin": "dstack-planning",
       "files": 2
     },
     {
@@ -1222,7 +1377,12 @@
     {
       "slug": "simplify",
       "plugin": "dstack-core",
-      "files": 6
+      "files": 4
+    },
+    {
+      "slug": "simulation-testing",
+      "plugin": "dstack-testing",
+      "files": 2
     },
     {
       "slug": "size-the-run",
@@ -1230,18 +1390,18 @@
       "files": 2
     },
     {
-      "slug": "skill-gap-finder",
-      "plugin": "dstack-skills",
-      "files": 2
-    },
-    {
       "slug": "skill-scanner",
-      "plugin": "dstack-skills",
+      "plugin": "dstack-core",
       "files": 2
     },
     {
       "slug": "slicing-code-context",
       "plugin": "dstack-code",
+      "files": 2
+    },
+    {
+      "slug": "sloplint",
+      "plugin": "dstack-core",
       "files": 2
     },
     {
@@ -1262,12 +1422,12 @@
     {
       "slug": "source-driven",
       "plugin": "dstack-core",
-      "files": 3
+      "files": 2
     },
     {
       "slug": "spec-driven",
       "plugin": "dstack-core",
-      "files": 3
+      "files": 2
     },
     {
       "slug": "state-machine-workflow",
@@ -1282,12 +1442,12 @@
     {
       "slug": "strict-validation-setup",
       "plugin": "dstack-core",
-      "files": 8
+      "files": 7
     },
     {
       "slug": "subagent-driven",
       "plugin": "dstack-core",
-      "files": 10
+      "files": 7
     },
     {
       "slug": "supply-chain-risk-auditor",
@@ -1302,7 +1462,7 @@
     {
       "slug": "taste",
       "plugin": "dstack-planning",
-      "files": 5
+      "files": 2
     },
     {
       "slug": "tasty-abstraction",
@@ -1327,7 +1487,7 @@
     {
       "slug": "tests-practices",
       "plugin": "dstack-core",
-      "files": 2
+      "files": 4
     },
     {
       "slug": "tests-purge-unneeded",
@@ -1365,6 +1525,11 @@
       "files": 3
     },
     {
+      "slug": "trace-forensics",
+      "plugin": "dstack-infra",
+      "files": 2
+    },
+    {
       "slug": "triage",
       "plugin": "dstack-git",
       "files": 4
@@ -1372,22 +1537,12 @@
     {
       "slug": "triage-security-finding",
       "plugin": "dstack-security",
-      "files": 2
+      "files": 3
     },
     {
       "slug": "type-driven",
       "plugin": "dstack-core",
       "files": 5
-    },
-    {
-      "slug": "typescript-best-practices",
-      "plugin": "dstack-typescript",
-      "files": 2
-    },
-    {
-      "slug": "typescript-type-hardening",
-      "plugin": "dstack-typescript",
-      "files": 2
     },
     {
       "slug": "ui-animation",
@@ -1422,12 +1577,7 @@
     {
       "slug": "visual-diff-review",
       "plugin": "dstack-review",
-      "files": 2
-    },
-    {
-      "slug": "vulnerability-triage-brocards",
-      "plugin": "dstack-security",
-      "files": 2
+      "files": 4
     },
     {
       "slug": "wait-what",
@@ -1437,15 +1587,10 @@
     {
       "slug": "watch-and-repair-pr",
       "plugin": "dstack-git",
-      "files": 3
+      "files": 4
     },
     {
       "slug": "watch-for",
-      "plugin": "dstack-run",
-      "files": 2
-    },
-    {
-      "slug": "watch-for-harness-mode",
       "plugin": "dstack-run",
       "files": 2
     },
@@ -1465,6 +1610,11 @@
       "files": 2
     },
     {
+      "slug": "why",
+      "plugin": "dstack-research",
+      "files": 2
+    },
+    {
       "slug": "wizard",
       "plugin": "dstack-run",
       "files": 4
@@ -1473,26 +1623,6 @@
       "slug": "work-records-summary",
       "plugin": "dstack-knowledge",
       "files": 2
-    },
-    {
-      "slug": "workflow-capacity-audit",
-      "plugin": "dstack-infra",
-      "files": 2
-    },
-    {
-      "slug": "workflow-evidence-mining",
-      "plugin": "dstack-knowledge",
-      "files": 2
-    },
-    {
-      "slug": "workflow-from-chats",
-      "plugin": "dstack-knowledge",
-      "files": 2
-    },
-    {
-      "slug": "workflows-driven",
-      "plugin": "dstack-core",
-      "files": 5
     },
     {
       "slug": "worktree",
